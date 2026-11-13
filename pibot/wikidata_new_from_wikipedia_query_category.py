@@ -328,6 +328,12 @@ for prefix in wikipedias:
 							val = (qid, page.title(),prefix)
 							mycursor.execute(sql, val)
 							mydb.commit()
+						else:
+							# Reopen only candidates that were automatically closed when the article became connected to Wikidata but are now unconnected again.
+							sql = 'UPDATE newarticles SET done=0, decision=0 WHERE qid=%s AND candidate=%s AND site=%s AND done=1 AND decision=1 AND user="NA"'
+							val = (qid, page.title(),prefix)
+							mycursor.execute(sql, val)
+							mydb.commit()
 						# except:
 						# 	print('Something went wrong when adding it to the database!')
 				if lastedited_time < days_since_last_edit_but_search:
@@ -360,6 +366,12 @@ for prefix in wikipedias:
 								print(myresult)
 								if not myresult:
 									sql = 'INSERT INTO newarticles (qid, candidate, site) VALUES (%s, %s, %s)'
+									val = (qid, page.title(),prefix)
+									mycursor.execute(sql, val)
+									mydb.commit()
+								else:
+									# Reopen only candidates that were automatically closed when the article became connected to Wikidata but are now unconnected again.
+									sql = 'UPDATE newarticles SET done=0, decision=0 WHERE qid=%s AND candidate=%s AND site=%s AND done=1 AND decision=1 AND user="NA"'
 									val = (qid, page.title(),prefix)
 									mycursor.execute(sql, val)
 									mydb.commit()
