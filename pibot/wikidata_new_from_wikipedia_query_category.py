@@ -20,6 +20,7 @@ from database_login import *
 import mysql.connector
 from pibot_functions import *
 from vector_db_functions import process_vector_data
+import random
 
 mydb = mysql.connector.connect(
   host=database_host,
@@ -71,6 +72,8 @@ wikidata_site.login()
 repo = wikidata_site.data_repository()  # this is a DataSite object
 
 wikipedias = ['en','simple','pt','de','ml','af','cy','et','dag','es','fr','it','nl','pl','sv','eo']
+random.shuffle(wikipedias)
+
 templates_to_skip = ['Q4847311','Q6687153','Q21528265','Q26004972','Q6838010','Q14446424','Q7926719','Q5849910','Q6535522','Q12857463','Q14397354','Q18198962','Q13107809','Q6916118','Q15630429','Q6868608','Q6868546','Q5931187','Q26021926','Q21684530','Q20310993','Q25970270','Q57620750','Q4844001','Q97159332','Q17586305','Q17586361','Q17588240','Q13420881','Q17589095','Q17586294','Q13421187','Q97709865','Q17586502','Q5828850','Q15631954','Q5902043', 'Q14456068','Q105097863','Q105102320','Q105132080','Q5618182','Q11032822','Q26142338']
 maxnum = 100000
 nummodified = 0
@@ -252,9 +255,9 @@ for prefix in wikipedias:
 				# if pageIsBiography(page,lang=prefix):
 				# 	addBiographyClaims(repo=repo, wikisite=wikipedia, item=wd_item, page=page, lang=prefix)
 				try:
-					page.touch()
+					page.purge(forcelinkupdate=True)
 				except:
-					continue
+					pass
 				continue
 			# Check for the last edit time
 			try:
@@ -450,9 +453,9 @@ for prefix in wikipedias:
 
 			# Touch the page to force an update
 			try:
-				page.touch()
+				page.purge(forcelinkupdate=True)
 			except:
-				null = 0
+				pass
 		except:
 			continue
 
