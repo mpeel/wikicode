@@ -4,6 +4,7 @@ import time
 from urllib.parse import quote_plus
 
 import requests
+import mysql.connector
 
 VECTORDB_URL = "https://wd-vectordb.wmcloud.org"
 WIKIDATA_API_URL = "https://www.wikidata.org/w/api.php"
@@ -191,11 +192,15 @@ def process_vector_data(mydb, mycursor, page, title, language):
 		return False
 
 	# Calculate similarity scores for existing open candidates.
-	mycursor.execute(
-		"SELECT 1 FROM newarticles WHERE candidate = %s AND site = %s "
-		"AND done = 0 AND similarity_score IS NULL LIMIT 1",
-		(title, language),
-	)
+	try:
+		mycursor.execute(
+			"SELECT 1 FROM newarticles WHERE candidate = %s AND site = %s "
+			"AND done = 0 AND similarity_score IS NULL LIMIT 1",
+			(title, language),
+		)
+	except mysql.connector.Error:
+		# The vector database setup may not have been run yet.
+		return False
 	if mycursor.fetchone():
 		mycursor.execute(
 			"SELECT DISTINCT qid FROM newarticles "

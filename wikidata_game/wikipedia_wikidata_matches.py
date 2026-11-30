@@ -127,13 +127,23 @@ elif action == 'tiles':
 			break
 
 		# Show the highest-scoring open candidate for the selected page.
-		mycursor.execute(
-			'SELECT * FROM newarticles '
-			'WHERE done = 0 AND candidate = %s AND site = %s '
-			'ORDER BY similarity_score IS NULL, similarity_score DESC, cid '
-			'LIMIT 1',
-			page_result,
-		)
+		try:
+			mycursor.execute(
+				'SELECT * FROM newarticles '
+				'WHERE done = 0 AND candidate = %s AND site = %s '
+				'ORDER BY similarity_score IS NULL, similarity_score DESC, cid '
+				'LIMIT 1',
+				page_result,
+			)
+		except mysql.connector.Error:
+			# Fall back when the vector database setup has not been run yet.
+			mycursor.execute(
+				'SELECT * FROM newarticles '
+				'WHERE done = 0 AND candidate = %s AND site = %s '
+				'ORDER BY RAND() '
+				'LIMIT 1',
+				page_result,
+			)
 		myresult = mycursor.fetchone()
 		if myresult is None:
 			# No open candidates for this page, so skip to the next one.

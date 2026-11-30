@@ -372,19 +372,13 @@ for prefix in wikipedias:
 						print('Recently edited with search results ('+str(lastedited_time)+')')
 						continue
 
-			vector_success = process_vector_data(
-				mydb, mycursor, page, page.title(), prefix
-			)
+			process_vector_data(mydb, mycursor, page, page.title(), prefix)
 			mycursor.execute('SELECT * FROM newarticles WHERE done=0 AND candidate = "' + page.title() + '" AND site = "'+prefix+'"')
 			myresult = mycursor.fetchone()
 			print(myresult)
 			if myresult:
 				print('We have matches in the game, skip this')
 				continue
-			if not vector_success:
-				print('Vector search failed, skip item creation')
-				continue
-
 			if created_time < days_since_creation:
 				print('Recently created ('+str(created_time)+')')
 				continue

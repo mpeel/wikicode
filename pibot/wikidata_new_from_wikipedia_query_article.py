@@ -322,9 +322,7 @@ for prefix in wikipedias:
 					print('Recently edited with search results ('+str(lastedited_time)+')')
 					continue
 
-		vector_success = process_vector_data(
-			mydb, mycursor, page, page.title(), prefix
-		)
+		process_vector_data(mydb, mycursor, page, page.title(), prefix)
 		print('Checking for uncleared database matches...')
 		try:
 			query = 'SELECT * FROM newarticles WHERE done=0 AND candidate = "' + page.title().replace('"','\"') + '" AND site = "'+prefix+'"'
@@ -337,9 +335,6 @@ for prefix in wikipedias:
 			myresult = False
 		if myresult:
 			print('We have matches in the game, skip this')
-			continue
-		if not vector_success:
-			print('Vector search failed, skip item creation')
 			continue
 		print('Check clear, onwards')
 
