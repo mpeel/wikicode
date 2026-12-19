@@ -1,5 +1,4 @@
-from __future__ import unicode_literals
-#!/usr/bin/python
+#!/Users/mpeel/venv/bin/python
 # -*- coding: utf-8  -*-
 # Get a list of my photos from Wikimedia Commons
 # python commons_photos.py > commons_photos.txt
@@ -12,7 +11,8 @@ import string
 from pywikibot import pagegenerators
 
 site = pywikibot.Site('commons', 'commons')
-repo = site.data_repository()  # this is a DataSite object
+site.login()
+#repo = site.data_repository()  # this is a DataSite object
 
 cats = ['Category:Photos by Mike Peel']#,'Category:Figures by Mike Peel','Category:Presentations by Mike Peel']
 for catname in cats:
