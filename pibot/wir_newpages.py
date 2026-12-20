@@ -42,7 +42,7 @@ def removeAccents(s):
 
 def getURL(url='', retry=True, timeout=30):
 	raw = ''
-	req = urllib.request.Request(url, headers={ 'User-Agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:55.0) Gecko/20100101 Firefox/55.0' })
+	req = urllib.request.Request(url, headers={'User-Agent': 'wir_newpages/1.0 (https://en.wikipedia.org/wiki/User:Mike_Peel) Python-urllib'})
 	try:
 		raw = urllib.request.urlopen(req, timeout=timeout).read().strip().decode('utf-8')
 	except:
@@ -53,9 +53,13 @@ def getURL(url='', retry=True, timeout=30):
 			print('Retry in %s seconds...' % (sleep))
 			time.sleep(sleep)
 			try:
-				raw = urllib.request.urlopen(req, timeout=timeout).read().strip().decode('utf-8')
-			except:
-				pass
+				response = urllib.request.urlopen(req, timeout=timeout)
+				raw = response.read().strip().decode('utf-8')
+			except urllib.error.HTTPError as e:
+				print('HTTP error: %s %s' % (e.code, e.reason))
+				print(e.read().decode('utf-8', errors='replace'))
+			except urllib.error.URLError as e:
+				print('URL error: %s' % e.reason)
 			sleep = sleep * 2
 	return raw
 
