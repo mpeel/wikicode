@@ -36,6 +36,20 @@ import dateparser
 import datetime
 import random
 
+from pywikibot.comms import http
+
+def log_http_response(response, *args, **kwargs):
+    if response.status_code != 200 or response.headers.get('Retry-After'):
+        pywikibot.warning(
+            'HTTP %s; Retry-After: %s; URL: %s',
+            response.status_code,
+            response.headers.get('Retry-After'),
+            response.url.split('?')[0]
+        )
+    return response
+
+http.session.hooks.setdefault('response', []).append(log_http_response)
+
 def removeAccents(s):
 	return ''.join(c for c in unicodedata.normalize('NFD', s)
 				  if unicodedata.category(c) != 'Mn')
