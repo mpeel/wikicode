@@ -39,11 +39,12 @@ import random
 from pywikibot.comms import http
 
 def log_http_response(response, *args, **kwargs):
-    if response.status_code != 200 or response.headers.get('Retry-After'):
+    if response.headers.get('Retry-After'):
         pywikibot.warning(
-            'HTTP %s; Retry-After: %s; URL: %s',
+            'HTTP %s; Retry-After: %s; Database-Lag: %s; URL: %s',
             response.status_code,
             response.headers.get('Retry-After'),
+            response.headers.get('X-Database-Lag'),
             response.url.split('?')[0]
         )
     return response
