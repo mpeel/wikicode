@@ -34,6 +34,7 @@ import urllib.request
 import urllib.parse
 import dateparser
 import datetime
+import random
 
 def removeAccents(s):
 	return ''.join(c for c in unicodedata.normalize('NFD', s)
@@ -658,6 +659,7 @@ def main():
 	wdsite.login()
 	repo = wdsite.data_repository()
 	langs = ['simple', 'it', 'es', 'en', 'fr', 'pt'] #, 'de'
+	random.shuffle(langs)
 	for lang in langs:
 		wikisite = pywikibot.Site(lang, 'wikipedia')
 		wikisite.login()
