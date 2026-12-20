@@ -662,7 +662,9 @@ def main():
 	random.shuffle(langs)
 	for lang in langs:
 		wikisite = pywikibot.Site(lang, 'wikipedia')
-		wikisite.login()
+		print ('logging in to ' + str(lang))
+		testlogin = wikisite.login()
+		print(testlogin)
 		total = 100
 		if len(sys.argv) >= 2:
 			total = int(sys.argv[1])
